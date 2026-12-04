@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.nx/
+.nx-cache/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env
+.env.*
+!.env.example
+tmp/
+*.tgz
+eslint.sarif
+findings.sarif
