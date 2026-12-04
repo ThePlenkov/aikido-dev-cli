@@ -1,5 +1,6 @@
 # aikido-dev-cli
 
-CLI and TUI for the [Aikido Security](https://www.aikido.dev/) REST API.
+CLI and interactive TUI for the Aikido Security REST API.
 
-Status: initial scaffold. See `AGENTS.md` for the architecture and development workflow.
+Architecture and contributor workflow:
+<https://github.com/ThePlenkov/aikido-dev-cli/blob/main/AGENTS.md>

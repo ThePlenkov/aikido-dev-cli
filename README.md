@@ -1,19 +1,16 @@
 # aikido-dev-cli
 
-CLI and TUI for the [Aikido Security](https://www.aikido.dev/) REST API.
+CLI and interactive TUI for the Aikido Security REST API.
 
-The product focus is fast triage of open findings: list issues for a repository,
-inspect details, and ignore or snooze findings with a reason from the terminal.
+This is the initial scaffold. Authentication, findings, repository, scan, and
+interactive triage commands are implemented in follow-up pull requests.
 
 ## Development
 
-```bash
+```sh
 npm ci
-npm run typecheck
-npm run lint
-npm run format:check
-npm run test
-npm run build
+npm run ci
+npm run dev -- --help
 ```
 
-See [AGENTS.md](./AGENTS.md) for architecture and workflow rules.
+See `AGENTS.md` for architecture and workflow rules.

@@ -83,7 +83,7 @@ stays provider-neutral; the provider selection only changes how data is fetched.
   `client_id:client_secret` and a form or JSON body containing
   `grant_type=client_credentials`.
 - API auth: `Authorization: Bearer <access_token>`.
-- Verified endpoint paths:
+- Public endpoint paths documented at <https://apidocs.aikido.dev/>:
   - `GET /open-issue-groups`
   - `GET /issues/groups/{issue_group_id}`
   - `GET /issues/{issue_id}`
@@ -109,7 +109,7 @@ stays provider-neutral; the provider selection only changes how data is fetched.
   `~/.config/aikido/session-cookie.txt` with mode `0600`. The cookie expires;
   HTTP 401 means the user must import a fresh cookie from browser devtools.
 - Never print, log, commit, or interpolate the cookie into errors.
-- Verified internal reads:
+- Empirically observed internal reads:
   - `GET https://app.aikido.dev/api/issues/listGroupedIssues?...`
   - `GET https://app.aikido.dev/api/issues/{group_id}/detailGroupedIssues?...`
 - The exact query string is part of the internal client implementation. Treat

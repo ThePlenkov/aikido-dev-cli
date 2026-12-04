@@ -16,7 +16,8 @@
         "{projectRoot}/tsdown.config.*",
         "{projectRoot}/tsconfig.json",
         "{projectRoot}/package.json",
-        "{workspaceRoot}/package-lock.json"
+        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/tsconfig.base.json"
       ],
       "outputs": ["{projectRoot}/dist"]
     },
@@ -29,7 +30,8 @@
         "{projectRoot}/vitest.config.*",
         "{projectRoot}/tsconfig.json",
         "{projectRoot}/package.json",
-        "{workspaceRoot}/package-lock.json"
+        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/tsconfig.base.json"
       ]
     },
     "typecheck": {
@@ -40,7 +42,8 @@
         "{projectRoot}/test/**/*",
         "{projectRoot}/tsconfig.json",
         "{projectRoot}/package.json",
-        "{workspaceRoot}/package-lock.json"
+        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/tsconfig.base.json"
       ]
     },
     "lint": {
@@ -50,7 +53,8 @@
         "{projectRoot}/test/**/*",
         "{projectRoot}/.oxlintrc.*",
         "{projectRoot}/package.json",
-        "{workspaceRoot}/package-lock.json"
+        "{workspaceRoot}/package-lock.json",
+        "{workspaceRoot}/tsconfig.base.json"
       ]
     },
     "format-check": {

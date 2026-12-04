@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config'
 
-export default defineConfig({
+type VitestUserConfig = Parameters<typeof defineConfig>[0]
+
+const config: VitestUserConfig = defineConfig({
   test: {
     globals: true,
     environment: 'node',
@@ -12,3 +14,5 @@ export default defineConfig({
     },
   },
 })
+
+export default config
