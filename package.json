@@ -1,0 +1,43 @@
+{
+  "name": "aikido-dev-cli-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "build": "nx build aikido-dev-cli",
+    "test": "nx test aikido-dev-cli",
+    "lint": "nx lint aikido-dev-cli",
+    "format": "nx run aikido-dev-cli:format",
+    "format:check": "nx run aikido-dev-cli:format-check",
+    "typecheck": "nx typecheck aikido-dev-cli",
+    "cli": "node packages/cli/dist/index.mjs",
+    "dev": "node packages/cli/src/index.ts",
+    "prepare": "husky",
+    "ci": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@nx-devkit/typescript": "0.2.24",
+    "@nx/devkit": "24.1.1",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "memfs": "4.80.1",
+    "nx": "23.3.0",
+    "oxlint": "1.96.0",
+    "publint": "0.3.25",
+    "tsdown": "0.22.14",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.10",
+    "undici": "7.30.5"
+  }
+}
