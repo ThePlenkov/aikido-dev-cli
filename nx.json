@@ -10,7 +10,9 @@
   "targetDefaults": {
     "build": {
       "cache": true,
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build"
+      ],
       "inputs": [
         "{projectRoot}/src/**/*",
         "{projectRoot}/tsdown.config.*",
@@ -19,11 +21,15 @@
         "{workspaceRoot}/package-lock.json",
         "{workspaceRoot}/tsconfig.base.json"
       ],
-      "outputs": ["{projectRoot}/dist"]
+      "outputs": [
+        "{projectRoot}/dist"
+      ]
     },
     "test": {
       "cache": true,
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build"
+      ],
       "inputs": [
         "{projectRoot}/src/**/*",
         "{projectRoot}/test/**/*",
@@ -36,12 +42,16 @@
     },
     "typecheck": {
       "cache": true,
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build"
+      ],
       "inputs": [
         "{projectRoot}/src/**/*",
         "{projectRoot}/test/**/*",
         "{projectRoot}/tsconfig.json",
         "{projectRoot}/package.json",
+        "{projectRoot}/tsdown.config.*",
+        "{projectRoot}/vitest.config.*",
         "{workspaceRoot}/package-lock.json",
         "{workspaceRoot}/tsconfig.base.json"
       ]
