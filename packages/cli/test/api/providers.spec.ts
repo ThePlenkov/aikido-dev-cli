@@ -155,6 +155,20 @@ describe('session API client', () => {
     expect((second[1].headers as Record<string, string>)['x-cph']).toBeUndefined()
   })
 
+  it('deduplicates concurrent workspace discovery', async () => {
+    fetchMock
+      .mockResolvedValueOnce(json({ accessible_groups: [{ id: 181100 }] }))
+      .mockResolvedValue(json({ grouped_issues: [], might_have_next_page: false }))
+    const client = createSessionApiClient({
+      cookie: 'auth=jwt',
+      baseUrl: 'https://app.example/api',
+    })
+    await Promise.all([client.listIssueGroups(), client.listIssueGroups()])
+    expect(
+      fetchMock.mock.calls.filter(([url]) => String(url).includes('listAllAccessibleGroups')),
+    ).toHaveLength(1)
+  })
+
   it('normalizes grouped details into unmasked issue instances with file lines', async () => {
     fetchMock
       .mockResolvedValueOnce(json({ accessible_groups: [{ id: 181100 }] }))

@@ -145,29 +145,34 @@ export function createSessionApiClient(options: SessionClientOptions): AikidoApi
   let workspaceId = options.workspaceId
   const baseUrl = options.baseUrl ?? internalBaseUrl()
 
+  let workspaceDiscovery: Promise<number> | undefined
+  async function getWorkspaceId(): Promise<number> {
+    if (workspaceId !== undefined) return workspaceId
+    workspaceDiscovery ??= (async () => {
+      const bootstrap = createHttpClient({
+        baseUrl,
+        fetchImpl: options.fetchImpl,
+        headers: () => Promise.resolve({ Cookie: cookie }),
+      })
+      const raw = await bootstrap.request<unknown>('user/listAllAccessibleGroups')
+      const groups = arr(obj(raw).accessible_groups).map(obj)
+      const first = groups[0]
+      const id = num(first?.id)
+      if (id === undefined)
+        throw new AikidoApiError(
+          'auth',
+          'No accessible Aikido workspace was found for this browser session.',
+        )
+      workspaceId = id
+      return id
+    })()
+    return workspaceDiscovery
+  }
+
   const http = createHttpClient({
     baseUrl,
     fetchImpl: options.fetchImpl,
-    headers: async () => {
-      if (workspaceId === undefined) {
-        const bootstrap = createHttpClient({
-          baseUrl,
-          fetchImpl: options.fetchImpl,
-          headers: () => Promise.resolve({ Cookie: cookie }),
-        })
-        const raw = await bootstrap.request<unknown>('user/listAllAccessibleGroups')
-        const groups = arr(obj(raw).accessible_groups).map(obj)
-        const first = groups[0]
-        const id = num(first?.id)
-        if (id === undefined)
-          throw new AikidoApiError(
-            'auth',
-            'No accessible Aikido workspace was found for this browser session.',
-          )
-        workspaceId = id
-      }
-      return { Cookie: cookie, 'X-GROUP-ID': String(workspaceId) }
-    },
+    headers: async () => ({ Cookie: cookie, 'X-GROUP-ID': String(await getWorkspaceId()) }),
   })
 
   return {

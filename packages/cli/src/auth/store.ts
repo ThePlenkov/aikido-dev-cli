@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import * as fs from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -72,8 +73,14 @@ async function removeIfPresent(path: string): Promise<void> {
 
 async function writeSecretFile(dir: string, path: string, contents: string): Promise<void> {
   await fs.mkdir(dir, { recursive: true, mode: 0o700 })
-  await fs.writeFile(path, contents, { mode: 0o600 })
-  await fs.chmod(path, 0o600)
+  const temporary = join(dir, `.${path.split('/').pop()}.${randomBytes(8).toString('hex')}.tmp`)
+  try {
+    await fs.writeFile(temporary, contents, { mode: 0o600 })
+    await fs.rename(temporary, path)
+  } catch (err) {
+    await removeIfPresent(temporary)
+    throw err
+  }
 }
 
 function invalid(message: string): Error {

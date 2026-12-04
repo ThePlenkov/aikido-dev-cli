@@ -10,9 +10,8 @@ export function authProviderArg(value: unknown): AuthProviderId | undefined {
 }
 
 export async function clientFromArgs(args: Record<string, unknown>): Promise<AikidoApiClient> {
-  const auth = await resolveAuthProvider({
-    provider: authProviderArg(args['auth-provider'] ?? args.authProvider),
-  })
+  const explicitProvider = authProviderArg(args['auth-provider'] ?? args.authProvider)
+  const auth = await resolveAuthProvider({ provider: explicitProvider })
   return createAikidoClient(auth)
 }
 
@@ -52,20 +51,15 @@ export async function withClient<T>(
   args: Record<string, unknown>,
   operation: (client: AikidoApiClient) => Promise<T>,
 ): Promise<T> {
-  const auth = await resolveAuthProvider({
-    provider: authProviderArg(args['auth-provider'] ?? args.authProvider),
-  })
+  const explicitProvider = authProviderArg(args['auth-provider'] ?? args.authProvider)
+  const auth = await resolveAuthProvider({ provider: explicitProvider })
   const client = createAikidoClient(auth)
   try {
     return await operation(client)
   } catch (err) {
     const isPlanError =
       err instanceof Error && 'kind' in err && (err as { kind?: unknown }).kind === 'plan'
-    if (
-      client.provider !== 'public-api' ||
-      !isPlanError ||
-      authProviderArg(args['auth-provider'] ?? args.authProvider)
-    )
+    if (client.provider !== 'public-api' || !isPlanError || explicitProvider !== undefined)
       throw err
     try {
       const sessionAuth = await resolveAuthProvider({ provider: 'session' })
