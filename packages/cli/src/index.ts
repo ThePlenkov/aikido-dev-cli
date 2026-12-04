@@ -4,7 +4,7 @@ import { runMain, showUsage } from 'citty'
 
 import { mainCommand } from './cli.ts'
 
-const PARENT_COMMANDS = new Set(['auth'])
+const PARENT_COMMANDS = new Set(['auth', 'issues', 'repos', 'scan'])
 
 const args = process.argv.slice(2)
 

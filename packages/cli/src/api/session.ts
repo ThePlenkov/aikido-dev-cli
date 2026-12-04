@@ -197,7 +197,12 @@ export function createSessionApiClient(options: SessionClientOptions): AikidoApi
       const detailed = await Promise.all(
         groups.items.map((group) => this.getIssueGroup(group.id, filter)),
       )
-      return detailed.flatMap((group) => group.issues)
+      return detailed.flatMap((detail, index) => {
+        // Grouped-list rows are the authoritative open membership. Detail responses are
+        // unmasked, but also include historical closed/ignored occurrences.
+        const memberIds = new Set((groups.items[index]?.issues ?? []).map((issue) => issue.id))
+        return detail.issues.filter((issue) => memberIds.has(issue.id))
+      })
     },
 
     async listRepositories(): Promise<Repository[]> {
